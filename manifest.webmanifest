@@ -1,0 +1,10 @@
+{
+  "name": "OVAR AI STUDIO",
+  "short_name": "OVAR Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0a12",
+  "theme_color": "#100d18",
+  "description": "OVAR AI STUDIO creative generator prototype",
+  "icons": []
+}

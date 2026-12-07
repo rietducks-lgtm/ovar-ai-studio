@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="OVAR AI STUDIO — create images and videos with AI.">
+  <title>OVAR AI STUDIO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">O</span><span>OVAR <b>AI STUDIO</b></span></a>
+    <div class="credits"><span class="dot"></span><span id="credits">20</span> demo credits</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR CREATIVE WORLD</p>
+      <h1>Imagine it.<br><span>Create it.</span></h1>
+      <p class="sub">Turn your ideas into images and cinematic clips.</p>
+    </section>
+
+    <section class="studio panel">
+      <div class="section-head">
+        <div><p class="eyebrow">CREATION STUDIO</p><h2>What will you create?</h2></div>
+        <span class="demo-tag">DEMO MODE</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="image" role="tab" aria-selected="true">▧ Image</button>
+        <button class="tab" data-mode="video" role="tab" aria-selected="false">▷ Video</button>
+      </div>
+      <label for="prompt">Describe your idea</label>
+      <textarea id="prompt" rows="4" placeholder="Example: A cinematic portrait of a fictional adult character in a neon-lit city at night..."></textarea>
+      <div class="controls">
+        <div class="field">
+          <label for="style">Style</label>
+          <select id="style">
+            <option>Photorealistic</option><option>Cinematic</option><option>Anime</option>
+            <option>3D art</option><option>Fashion editorial</option><option>Fantasy</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ratio">Aspect ratio</label>
+          <select id="ratio"><option>Portrait 4:5</option><option>Vertical 9:16</option><option>Square 1:1</option><option>Landscape 16:9</option></select>
+        </div>
+      </div>
+      <div class="safety-note">Create fictional adult characters or other permitted content. No minors, non-consensual intimate imagery, or sexual deepfakes.</div>
+      <button class="create-btn" id="create">✦ Generate image</button>
+      <p class="hint" id="hint">Demo only: this starter does not connect to an AI model yet.</p>
+      <div id="result" class="result hidden" aria-live="polite">
+        <div class="result-art"><span>✦</span><p>Your creation space</p></div>
+        <p id="resultText"></p>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="feature panel"><span class="feature-icon">▧</span><h3>Image creation</h3><p>Explore styles, portraits, concepts and artwork.</p></article>
+      <article class="feature panel"><span class="feature-icon">▷</span><h3>Video creation</h3><p>Plan text-to-video and image-to-video workflows.</p></article>
+      <article class="feature panel"><span class="feature-icon">▤</span><h3>Your gallery</h3><p>A home for your future generated creations.</p></article>
+    </section>
+    <p class="footer">OVAR AI STUDIO · A creative project in development</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
