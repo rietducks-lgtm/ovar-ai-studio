@@ -62,3 +62,4 @@ create.addEventListener("click", () => {
   };
   result.appendChild(img);
 });
+const create = document.getElementById("createBtn");
