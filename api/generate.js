@@ -1,4 +1,4 @@
-const MAX_IMAGE_CHARS = 14 * 1024 * 1024;
+const MAX_IMAGE_CHARS = 4 * 1024 * 1024;
 
 function sendJson(res, status, body) {
   res.statusCode = status;
@@ -37,9 +37,9 @@ module.exports = async function handler(req, res) {
     const ratio = typeof body.ratio === "string" ? body.ratio : "Portrait 4:5";
     const sizeMap = {
       "Portrait 4:5": "1024x1280",
-      "Vertical 9:16": "1024x1536",
+      "Vertical 9:16": "1024x1824",
       "Square 1:1": "1024x1024",
-      "Landscape 16:9": "1536x1024"
+      "Landscape 16:9": "1536x864"
     };
     const size = sizeMap[ratio] || sizeMap["Portrait 4:5"];
     const finalPrompt = style === "Photorealistic" ? prompt : style + " style. " + prompt;
@@ -60,7 +60,8 @@ module.exports = async function handler(req, res) {
         prompt: finalPrompt,
         size,
         quality: "medium",
-        output_format: "png",
+        output_format: "jpeg",
+        output_compression: 85,
         n: 1
       };
     } else {
