@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d18">
-  <meta name="description" content="OVAR AI STUDIO — create images and videos with AI.">
+  <meta name="description" content="OVAR AI STUDIO — create and edit images with AI.">
   <title>OVAR AI STUDIO</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
@@ -12,27 +12,27 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">O</span><span>OVAR <b>AI STUDIO</b></span></a>
-    <div class="credits"><span class="dot"></span><span id="credits">20</span> demo credits</div>
+    <div class="credits"><span class="dot"></span><span id="connection-status">Secure setup required</span></div>
   </header>
 
   <main>
     <section class="hero">
       <p class="eyebrow">YOUR CREATIVE WORLD</p>
       <h1>Imagine it.<br><span>Create it.</span></h1>
-      <p class="sub">Turn your ideas into images and cinematic clips.</p>
+      <p class="sub">Turn your ideas into beautiful images with AI.</p>
     </section>
 
     <section class="studio panel">
       <div class="section-head">
         <div><p class="eyebrow">CREATION STUDIO</p><h2>What will you create?</h2></div>
-        <span class="demo-tag">DEMO MODE</span>
+        <span class="demo-tag">IMAGE STUDIO</span>
       </div>
       <div class="tabs" role="tablist">
         <button class="tab active" data-mode="image" role="tab" aria-selected="true">▧ Image</button>
         <button class="tab" data-mode="video" role="tab" aria-selected="false">▷ Video</button>
       </div>
       <label for="prompt">Describe your idea</label>
-      <textarea id="prompt" rows="4" placeholder="Example: A cinematic portrait of a fictional adult character in a neon-lit city at night..."></textarea>
+      <textarea id="prompt" rows="4" maxlength="4000" placeholder="Example: A cinematic, photorealistic portrait in a neon-lit city at night..."></textarea>
       <div class="controls">
         <div class="field">
           <label for="style">Style</label>
@@ -46,21 +46,18 @@
           <select id="ratio"><option>Portrait 4:5</option><option>Vertical 9:16</option><option>Square 1:1</option><option>Landscape 16:9</option></select>
         </div>
       </div>
-      <div class="safety-note">Create fictional adult characters or other permitted content. No minors, non-consensual intimate imagery, or sexual deepfakes.</div>
+      <div class="safety-note">Only create content you have the right to use. No sexual content involving minors, non-consensual intimate imagery, or deceptive sexual deepfakes. AI edits may change details of a person's appearance.</div>
       <button class="create-btn" id="create">✦ Generate image</button>
-      <p class="hint" id="hint">Demo only: this starter does not connect to an AI model yet.</p>
-      <div id="result" class="result hidden" aria-live="polite">
-        <div class="result-art"><span>✦</span><p>Your creation space</p></div>
-        <p id="resultText"></p>
-      </div>
+      <p class="hint" id="hint">Your secure image-generation service will appear here after setup.</p>
+      <div id="result" class="result hidden" aria-live="polite"></div>
     </section>
 
     <section class="features">
       <article class="feature panel"><span class="feature-icon">▧</span><h3>Image creation</h3><p>Explore styles, portraits, concepts and artwork.</p></article>
-      <article class="feature panel"><span class="feature-icon">▷</span><h3>Video creation</h3><p>Plan text-to-video and image-to-video workflows.</p></article>
-      <article class="feature panel"><span class="feature-icon">▤</span><h3>Your gallery</h3><p>A home for your future generated creations.</p></article>
+      <article class="feature panel"><span class="feature-icon">▷</span><h3>Video creation</h3><p>Video generation will be added in a future update.</p></article>
+      <article class="feature panel"><span class="feature-icon">▤</span><h3>Your gallery</h3><p>Download your creations to your device. A saved gallery is coming later.</p></article>
     </section>
-    <p class="footer">OVAR AI STUDIO · A creative project in development</p>
+    <p class="footer">OVAR AI STUDIO · Built for creative work</p>
   </main>
   <script src="app.js"></script>
 </body>

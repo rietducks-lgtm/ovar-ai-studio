@@ -1,29 +1,36 @@
-# OVAR AI STUDIO — starter prototype
+# OVAR AI STUDIO
 
-This is a free, installable-web-app (PWA) starter. It is designed to work as a website and can be added to an Android home screen from a supported browser.
+OVAR AI STUDIO is a mobile-friendly image creation and editing app.
 
-## Run locally
-Open `index.html` in a browser for a basic preview. Service-worker/offline installation requires hosting over HTTPS or localhost.
+## Hosting requirement
 
-## Publish for free
-1. Create a GitHub account.
-2. Create a new repository named `ovar-ai-studio`.
-3. Upload all files in this folder.
-4. In repository Settings → Pages, deploy from the `main` branch and `/ (root)`.
-5. Open the published HTTPS URL on Android Chrome and choose Install app / Add to Home screen.
+The frontend and `/api/generate` serverless endpoint must be deployed together on a serverless host such as Vercel. GitHub Pages is static hosting and cannot run the private API endpoint.
 
-## Important: prototype limitations
-- The generator buttons are demo interactions only. They do not call an AI model.
-- The 20 credits are demonstration credits stored only in the page; they have no monetary value.
-- No login, database, payment processing, or real credit ledger is included.
-- Never put secret API keys in browser JavaScript.
+## Required Vercel environment variables
 
-## Next production steps
-1. Add a secure backend (server-side API routes) and user authentication.
-2. Connect a permitted image-generation provider and a video-generation provider.
-3. Store jobs, generated files, and balances in a database/object store.
-4. Add server-side moderation and age/consent safeguards.
-5. Add a payment provider that supports South African merchants and ZAR, then implement verified webhooks before crediting accounts.
-6. Publish privacy policy, terms, refund policy, and content rules.
+Set these in Vercel → Project → Settings → Environment Variables:
 
-Do not accept payments until the backend, provider costs, moderation, privacy, and refund flow have been tested.
+- `OPENAI_API_KEY`: your OpenAI API key. Keep this server-side only.
+- `OVAR_ACCESS_CODE`: create a separate, long, private access code for your own studio use. It is requested in the browser and kept only for the current tab session.
+
+Never put either value in `app.js`, `index.html`, or any other public file. The GitHub Actions repository secret is not automatically available to a Vercel function.
+
+After adding or changing environment variables, redeploy the Vercel project.
+
+## Features
+
+- Text-to-image generation using the OpenAI Images API.
+- Image editing from a user-uploaded PNG, JPG, or WEBP.
+- Photorealistic, cinematic, anime, 3D, fashion editorial, and fantasy styles.
+- Portrait, vertical, square, and landscape output sizes.
+- Generated images can be downloaded to the device.
+
+## Important launch safeguards
+
+This first backend version uses an access code as a basic private-use gate. It is not a complete public-user authentication, rate-limiting, or billing system. Do not share the access code or launch publicly until proper authentication, durable rate limits, abuse monitoring, storage, and cost controls are added.
+
+There is no real credit ledger, login, payment system, or video-generation endpoint yet. Do not advertise credits or accept payments until those systems are implemented and tested.
+
+## Local development
+
+Use Node.js 20 or newer and the Vercel CLI. Run `vercel dev` after setting the two environment variables in a local, untracked `.env.local` file. Never commit `.env.local`.
