@@ -51,8 +51,8 @@ if (!createBtn || !promptBox || !result || !hint) {
       uploadInput.value = "";
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
-      alert("Please choose an image smaller than 10 MB.");
+    if (file.size > 3 * 1024 * 1024) {
+      alert("Please choose an image smaller than 3 MB.");
       uploadInput.value = "";
       return;
     }
@@ -148,7 +148,7 @@ if (!createBtn || !promptBox || !result || !hint) {
       result.classList.remove("hidden");
       const image = new Image();
       image.alt = "Image created with OVAR AI STUDIO";
-      image.src = "data:image/png;base64," + data.image;
+      image.src = "data:image/jpeg;base64," + data.image;
       image.style.width = "100%";
       image.style.borderRadius = "16px";
       image.style.marginTop = "12px";
@@ -156,7 +156,7 @@ if (!createBtn || !promptBox || !result || !hint) {
 
       const download = document.createElement("a");
       download.href = image.src;
-      download.download = "ovar-ai-studio.png";
+      download.download = "ovar-ai-studio.jpg";
       download.textContent = "⬇ Download image";
       download.className = "download-link";
       result.appendChild(download);
