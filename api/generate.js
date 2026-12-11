@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
       if (typeof body.image !== "string" ||
           body.image.length > MAX_IMAGE_CHARS ||
           !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(body.image)) {
-        return sendJson(res, 400, { error: "The uploaded image is invalid or too large. Use PNG, JPG, or WEBP under 10 MB." });
+        return sendJson(res, 400, { error: "The uploaded image is invalid or too large. Use PNG, JPG, or WEBP under 3 MB." });
       }
       endpoint = "https://api.openai.com/v1/images/edits";
       payload = {
@@ -70,7 +70,8 @@ module.exports = async function handler(req, res) {
         prompt: finalPrompt,
         size,
         quality: "medium",
-        output_format: "png",
+        output_format: "jpeg",
+        output_compression: 85,
         n: 1
       };
     }
