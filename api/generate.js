@@ -1,14 +1,5 @@
 const { timingSafeEqual } = require("crypto");
 
-module.exports.config = {
-  api: {
-    bodyParser: {
-      // Base64 adds overhead; keep uploads below Vercel's 4.5 MB function limit.
-      sizeLimit: "4.5mb"
-    }
-  }
-};
-
 function constantTimeEquals(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
   const left = Buffer.from(a);
@@ -136,5 +127,14 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     console.error("OVAR image generation error:", error);
     return res.status(500).json({ error: "Something went wrong while generating your image. Please try again." });
+  }
+};
+
+module.exports.config = {
+  api: {
+    bodyParser: {
+      // Base64 adds overhead; keep uploads below Vercel's 4.5 MB function limit.
+      sizeLimit: "4.5mb"
+    }
   }
 };
