@@ -34,8 +34,8 @@ if (!createBtn || !promptBox || !result || !hint) {
       uploadInput.value = "";
       return;
     }
-    if (file.size > 4 * 1024 * 1024) {
-      alert("Please choose an image smaller than 4 MB.");
+    if (file.size > 3 * 1024 * 1024) {
+      alert("Please choose an image no larger than 3 MB.");
       uploadInput.value = "";
       return;
     }
@@ -69,7 +69,7 @@ if (!createBtn || !promptBox || !result || !hint) {
       tab.setAttribute("aria-selected", "true");
       mode = tab.dataset.mode || "image";
       createBtn.textContent = mode === "image" ? "✦ Generate image" : "▷ Video coming soon";
-      if (mode === "video") hint.textContent = "Video generation is not connected yet. Image generation is ready.";
+      if (mode === "video") hint.textContent = "Video needs a separate provider; OpenAI’s Videos API is no longer available. Image generation is ready.";
       else hint.textContent = "Create a new image or upload a photo to edit.";
     });
   });
@@ -82,7 +82,7 @@ if (!createBtn || !promptBox || !result || !hint) {
       return;
     }
     if (mode === "video") {
-      alert("Video generation is coming soon. Please choose Image for now.");
+      alert("Video generation is not connected yet. It needs a separate video provider. Please choose Image for now.");
       return;
     }
 
