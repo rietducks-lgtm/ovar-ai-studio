@@ -1,55 +1,62 @@
 let mode = "image";
-let credits = 20;
+let uploadedImageData = "";
 
 const tabs = document.querySelectorAll(".tab");
 const createBtn = document.getElementById("create");
 const promptBox = document.getElementById("prompt");
 const result = document.getElementById("result");
 const hint = document.getElementById("hint");
-const creditsLabel = document.getElementById("credits");
 
-if (!createBtn || !promptBox || !result || !hint || !creditsLabel) {
+if (!createBtn || !promptBox || !result || !hint) {
   console.error("OVAR AI STUDIO: a required page element is missing.");
 } else {
   const uploadInput = document.createElement("input");
   uploadInput.type = "file";
-  uploadInput.accept = "image/*";
+  uploadInput.accept = "image/png,image/jpeg,image/webp";
   uploadInput.hidden = true;
   document.body.appendChild(uploadInput);
 
   const uploadBtn = document.createElement("button");
   uploadBtn.type = "button";
-  uploadBtn.textContent = "📸 Upload a picture to change";
+  uploadBtn.textContent = "📸 Upload a picture to edit";
   uploadBtn.className = "tab";
   uploadBtn.style.width = "100%";
   uploadBtn.style.marginBottom = "12px";
   promptBox.parentNode.insertBefore(uploadBtn, promptBox);
-
-  let uploadedImgUrl = "";
 
   uploadBtn.addEventListener("click", () => uploadInput.click());
 
   uploadInput.addEventListener("change", () => {
     const file = uploadInput.files && uploadInput.files[0];
     if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      alert("Please choose a PNG, JPEG, or WebP image.");
+      uploadInput.value = "";
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      alert("Please choose an image smaller than 4 MB.");
+      uploadInput.value = "";
+      return;
+    }
 
-    if (uploadedImgUrl) URL.revokeObjectURL(uploadedImgUrl);
-    uploadedImgUrl = URL.createObjectURL(file);
-
-    result.replaceChildren();
-    result.classList.remove("hidden");
-
-    const preview = new Image();
-    preview.alt = "Your uploaded photo preview";
-    preview.src = uploadedImgUrl;
-    preview.style.width = "100%";
-    preview.style.borderRadius = "16px";
-    preview.style.marginTop = "10px";
-    result.appendChild(preview);
-
-    hint.textContent = "Photo uploaded. Describe the changes you want.";
-    promptBox.value = "Change this photo: ";
-    promptBox.focus();
+    const reader = new FileReader();
+    reader.onload = () => {
+      uploadedImageData = String(reader.result || "");
+      result.replaceChildren();
+      const preview = new Image();
+      preview.alt = "Photo selected for editing";
+      preview.src = uploadedImageData;
+      preview.style.width = "100%";
+      preview.style.borderRadius = "16px";
+      result.appendChild(preview);
+      result.classList.remove("hidden");
+      hint.textContent = "Photo ready. Describe the changes you want, then generate.";
+      if (!promptBox.value.trim()) promptBox.value = "Edit this photo while preserving the person's identity and natural features: ";
+      promptBox.focus();
+    };
+    reader.onerror = () => alert("The selected photo could not be read. Please try another.");
+    reader.readAsDataURL(file);
   });
 
   tabs.forEach((tab) => {
@@ -58,72 +65,92 @@ if (!createBtn || !promptBox || !result || !hint || !creditsLabel) {
         item.classList.remove("active");
         item.setAttribute("aria-selected", "false");
       });
-
       tab.classList.add("active");
       tab.setAttribute("aria-selected", "true");
       mode = tab.dataset.mode || "image";
-      createBtn.textContent = mode === "image" ? "✦ Generate image" : "▷ Generate video";
-      result.classList.add("hidden");
-      hint.textContent = mode === "image"
-        ? "Image demo is ready."
-        : "Video generation is not connected yet.";
+      createBtn.textContent = mode === "image" ? "✦ Generate image" : "▷ Video coming soon";
+      if (mode === "video") hint.textContent = "Video generation is not connected yet. Image generation is ready.";
+      else hint.textContent = "Create a new image or upload a photo to edit.";
     });
   });
 
-  createBtn.addEventListener("click", () => {
+  createBtn.addEventListener("click", async () => {
     const prompt = promptBox.value.trim();
-
     if (!prompt) {
       alert("Please describe your idea first.");
       promptBox.focus();
       return;
     }
-
     if (mode === "video") {
-      alert("Video generation is not connected yet. Image generation is available in this prototype.");
+      alert("Video generation is coming soon. Please choose Image for now.");
       return;
     }
 
-    if (credits < 1) {
-      alert("No demo credits left.");
-      return;
+    let accessCode = sessionStorage.getItem("ovarAccessCode");
+    if (!accessCode) {
+      accessCode = window.prompt("Enter your OVAR AI STUDIO access code:");
+      if (!accessCode) return;
     }
 
-    credits -= 1;
-    creditsLabel.textContent = String(credits);
-
+    createBtn.disabled = true;
+    createBtn.textContent = "Creating your image…";
     result.replaceChildren();
     result.classList.remove("hidden");
-
     const status = document.createElement("p");
-    status.id = "resultText";
-    status.textContent = "Preparing your image…";
+    status.textContent = "Sending your request to OpenAI. This can take a little while…";
     result.appendChild(status);
+    hint.textContent = "Generating with OpenAI. Image requests may take up to two minutes.";
 
-    hint.textContent = "Requesting an image from the external demo image service…";
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-ovar-access-code": accessCode
+        },
+        body: JSON.stringify({
+          prompt,
+          style: document.getElementById("style")?.value || "Photorealistic",
+          ratio: document.getElementById("ratio")?.value || "Portrait 4:5",
+          imageData: uploadedImageData || null
+        })
+      });
 
-    const seed = Math.floor(Math.random() * 999999);
-    const url = "https://image.pollinations.ai/prompt/" +
-      encodeURIComponent(prompt) +
-      "?width=1024&height=1024&seed=" + seed + "&nologo=true";
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        sessionStorage.removeItem("ovarAccessCode");
+        throw new Error("The access code was incorrect. Please tap Generate again and enter the correct code.");
+      }
+      if (!response.ok) throw new Error(data.error || "Image generation failed.");
 
-    const generatedImage = new Image();
-    generatedImage.alt = "AI-generated result";
-    generatedImage.style.width = "100%";
-    generatedImage.style.borderRadius = "16px";
-    generatedImage.style.marginTop = "12px";
+      sessionStorage.setItem("ovarAccessCode", accessCode);
+      const generatedImage = new Image();
+      generatedImage.alt = "Your AI-generated image";
+      generatedImage.src = data.image;
+      generatedImage.style.width = "100%";
+      generatedImage.style.borderRadius = "16px";
+      generatedImage.style.marginTop = "12px";
+      generatedImage.onload = () => {
+        status.textContent = "Your image is ready.";
+        hint.textContent = "Generated by OpenAI. You can long-press the image to save it.";
+      };
+      result.appendChild(generatedImage);
 
-    generatedImage.onload = () => {
-      status.textContent = "Your image is ready.";
-      hint.textContent = "Image returned by the external demo service.";
-    };
-
-    generatedImage.onerror = () => {
-      status.textContent = "The image could not be loaded. Please try again.";
-      hint.textContent = "The external image service may be unavailable. Your demo credit was used.";
-    };
-
-    generatedImage.src = url;
-    result.appendChild(generatedImage);
+      const download = document.createElement("a");
+      download.href = data.image;
+      download.download = "ovar-ai-studio-creation.jpg";
+      download.textContent = "⬇ Download image";
+      download.className = "tab";
+      download.style.display = "inline-block";
+      download.style.marginTop = "12px";
+      download.style.textDecoration = "none";
+      result.appendChild(download);
+    } catch (error) {
+      status.textContent = error.message || "Something went wrong. Please try again.";
+      hint.textContent = "Check your access code and Vercel environment variables if the problem continues.";
+    } finally {
+      createBtn.disabled = false;
+      createBtn.textContent = mode === "image" ? "✦ Generate image" : "▷ Video coming soon";
+    }
   });
 }
