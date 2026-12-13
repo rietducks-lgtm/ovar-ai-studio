@@ -45,7 +45,7 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: "Upload a PNG, JPEG, or WebP image." });
       }
       const imageBuffer = Buffer.from(match[2], "base64");
-      if (imageBuffer.length > 4 * 1024 * 1024) {
+      if (imageBuffer.length > 3 * 1024 * 1024) {
         return res.status(413).json({ error: "Please use an image smaller than 4 MB." });
       }
 
@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
       form.append("prompt", finalPrompt);
       form.append("size", size);
       form.append("quality", "medium");
-      form.append("image", new Blob([imageBuffer], { type: match[1] }), "reference." + extension);
+      form.append("image[]", new Blob([imageBuffer], { type: match[1] }), "reference." + extension);
 
       upstream = await fetch("https://api.openai.com/v1/images/edits", {
         method: "POST",
